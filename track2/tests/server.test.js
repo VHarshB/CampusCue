@@ -24,3 +24,37 @@ test('GPS link is random and one-time, refuses without explicit permission',asyn
  const yes=await api(base,'/api/gps-once',{linkToken:token,gpsConsent:true,coords:{lat:33.418,lon:-111.93}});assert.equal(yes.code,200);assert.equal(yes.data.gpsSharedOnce,true);
  assert.equal((await api(base,'/api/gps-once',{linkToken:token,gpsConsent:true,coords:{lat:33.418,lon:-111.93}})).code,403);
 }));
+
+test('browser pair confirms with each other despite leftover terminal and other demo sessions',async()=>withServer(async(base)=>{
+ const demoRoom='a'.repeat(32),otherRoom='b'.repeat(32);
+ const stale=(await api(base,'/api/join',profile('Leftover terminal student'))).data;
+ const other=(await api(base,'/api/join',{...profile('Other demo student'),demoRoom:otherRoom})).data;
+ const a=(await api(base,'/api/join',{...profile('Alex'),demoRoom})).data;
+ assert.equal(a.state,'searching');
+ const b=(await api(base,'/api/join',{...profile('Blair'),minutes:35,vibe:'chill',interests:'music,art',demoRoom})).data;
+ assert.equal(b.state,'pending');
+ const before=(await api(base,'/api/status',undefined,a.token)).data;
+ assert.deepEqual(before.proposal,b.proposal);
+ assert.deepEqual(before.proposal.sharedInterests,['music']);
+ const one=(await api(base,'/api/approve',{approve:true},a.token)).data;
+ assert.equal(one.state,'waiting');assert.equal(one.match,undefined);
+ const two=(await api(base,'/api/approve',{approve:true},b.token)).data;
+ assert.equal(two.state,'confirmed');assert.equal(two.match.name,'Alex');
+ const final=(await api(base,'/api/status',undefined,a.token)).data;
+ assert.equal(final.state,'confirmed');assert.equal(final.match.name,'Blair');
+ assert.equal((await api(base,'/api/status',undefined,stale.token)).data.state,'searching');
+ assert.equal((await api(base,'/api/status',undefined,other.token)).data.state,'searching');
+ assert.equal(JSON.stringify(final).includes(demoRoom),false);
+ // Ordinary terminal clients still match in their original shared pool.
+ const live=(await api(base,'/api/join',profile('New terminal student'))).data;
+ assert.equal(live.state,'pending');
+ assert.equal((await api(base,'/api/status',undefined,stale.token)).data.state,'pending');
+}));
+
+test('invalid demo rooms fail instead of silently joining the shared pool',async()=>withServer(async(base)=>{
+ for(const demoRoom of ['',null,123,'bad-room','a'.repeat(33)]){
+  const reply=await api(base,'/api/join',{...profile('Alex'),demoRoom});
+  assert.equal(reply.code,400);assert.match(reply.data.error,/Invalid demo room/);
+ }
+ assert.equal((await api(base,'/health')).data.demoRooms,true);
+}));

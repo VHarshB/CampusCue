@@ -14,7 +14,7 @@ function createServer(agent=new MatchmakingAgent(),links=new Map()){
     if(req.method==='GET'&&(url.pathname==='/'||url.pathname==='/gps')){
       const filename=url.pathname==='/'?'index.html':'gps.html';res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'"});return fs.createReadStream(path.join(ROOT,filename)).pipe(res);
     }
-    if(req.method==='GET'&&url.pathname==='/health')return send(res,200,{ok:true,mode:'hackathon-prototype',roles:'Cubbie speaks to students; CampusCue agent matches'});
+    if(req.method==='GET'&&url.pathname==='/health')return send(res,200,{ok:true,mode:'hackathon-prototype',demoRooms:true,roles:'Cubbie speaks to students; CampusCue agent matches'});
     if(!url.pathname.startsWith('/api/'))return send(res,404,{error:'Not found'});
     if(!['GET','POST'].includes(req.method))return send(res,405,{error:'Method not allowed'});
     let data={};

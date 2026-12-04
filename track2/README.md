@@ -22,6 +22,29 @@ Every student keeps chatting with **their own Cubbie**, not our bot. A matching 
 
 **Status:** Prototype. Not deployed or tested in Cubbie yet. The existing `main` Track 1 Skill stays unchanged until integration is tested; `rally-bot` is the separate Track 3 project.
 
+## Browser demo for judges
+
+Start the backend with `npm start`, then open **http://localhost:3000**. If the
+backend is already running, just open or refresh the page. Only one terminal is
+needed for this demo.
+
+1. In Alex's chat, click **Yes, find someone** (or type `yes`) to opt in.
+2. Do the same in Blair's chat. Each assistant replies with an anonymous proposal.
+3. Click **Yes, introduce me** (or type `yes`) for Alex. Show the waiting state: one yes does not
+   reveal the other student's identity or meetup.
+4. Click **Yes, introduce me** for Blair. Both chats show the confirmed
+   introduction and public meetup suggestion.
+5. Use **End both sessions & reset** to repeat, or **No thanks** to demonstrate
+   that a student can refuse an introduction.
+
+These are simulated student clients using the real backend API, not connected
+Cubbie accounts. Replies are scripted from actual API states; the chat supports
+`yes`, `no`, `status`, and `stop`, rather than open-ended AI conversation.
+Each browser demo uses an isolated matching room, so terminal
+students and other demos cannot take either student's match. The
+timeline records actions without displaying bearer tokens. Sessions survive a
+page refresh in the same tab; restarting the backend clears its in-memory state.
+
 ## Quick test locally
 
 Requires Node.js 22+, Python 3.12+.

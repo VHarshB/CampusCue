@@ -1,4 +1,20 @@
-# CampusCue — real-account test plan
+﻿# CampusCue Connect test plan
+
+## Track 2 browser demo
+
+Start the service from `track2/` and open http://localhost:3000.
+
+| Action | Expected result |
+|---|---|
+| Opt in as both students | Each sees an anonymous proposal |
+| Approve in one chat | That chat waits; neither sees a name or meetup |
+| Approve in the other chat | Both see the introduction and public meetup |
+| Reset, then decline a new proposal | Neither sees an introduction |
+| Refresh with active sessions | The same tab reconnects to those sessions |
+
+Run the coordinator and API tests from `track2/` with `npm test`. The browser demo simulates the two student chats. Use the [Cubbie handoff](track2/CUBBIE_HANDOFF.md) for live integration checks.
+
+## Track 1 real-account test plan
 
 **Do not mark PASS from imagined responses.** Attach a sanitized screenshot or short clip and link a confirmed event source when available.
 

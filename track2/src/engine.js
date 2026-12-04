@@ -30,15 +30,20 @@ class MatchmakingAgent {
     if(!VIBES.has(vibe)||!ACTIVITIES.has(activity))throw err('Invalid mood or activity.');
     const area=clean(input.area);if(!area)throw err('Ask the student for their general campus area.');
     const interests=list(input.interests);if(!interests.length)throw err('Ask for at least one interest.');
+    // Browser demos have their own matching pool, separate from terminal clients
+    // and other demos. The room is not a replacement for either student's consent.
+    const demoRoom=input.demoRoom===undefined?'':input.demoRoom;
+    if(typeof demoRoom!=='string'||(input.demoRoom!==undefined&&!/^[a-f0-9]{32}$/.test(demoRoom)))throw err('Invalid demo room. Refresh the demo page.');
     // GPS is optional and separate: normal registration never accepts coordinates.
     if(input.coords || input.gpsConsent)throw err('Location needs separate one-time browser consent.');
     const n=this.now(),token=crypto.randomBytes(24).toString('hex');
     const alternatives=list(input.alternatives).filter(v=>ACTIVITIES.has(v));
-    this.sessions.set(token,{token,name,vibe,activities:[...new Set([activity,...alternatives])],activity,area,interests,coords:null,gpsConsent:false,since:n,expires:n+minutes*60000});
+    this.sessions.set(token,{token,name,vibe,activities:[...new Set([activity,...alternatives])],activity,area,interests,demoRoom,coords:null,gpsConsent:false,since:n,expires:n+minutes*60000});
     this.findMatches();return {token,...this.status(token)};
   }
   shareOneTimeLocation(token,coords,consent){this.cleanup();const p=this.get(token);if(consent!==true||!gpsValid(coords))throw err('One-time GPS sharing requires separate explicit permission.');p.coords={lat:coords.lat,lon:coords.lon};p.gpsConsent=true;this.findMatches();return this.status(token);}
   score(a,b,n){
+    if(a.demoRoom!==b.demoRoom)return null;
     const key=[a.token,b.token].sort().join(':');if(this.declined.has(key))return null;
     const dist=a.coords&&b.coords?distanceMeters(a.coords,b.coords):null;
     const sameArea=a.area.toLowerCase()===b.area.toLowerCase();

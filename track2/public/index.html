@@ -1,1 +1,256 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusCue Connect · Track 2</title><style>body{background:#0d121e;color:#f3f5fa;font:16px system-ui;margin:0;display:grid;place-items:center;min-height:100vh}main{max-width:560px;padding:32px}h1{font-size:38px;letter-spacing:-2px;margin:10px 0}p{color:#b7c0d1;line-height:1.6}.pill{color:#b8abff;font-size:12px;letter-spacing:.2em;text-transform:uppercase}code{background:#253149;padding:5px;border-radius:5px}</style></head><body><main><div class="pill">Cubbie Hackathon · Track 2</div><h1>campuscue<span style="color:#937bff"> connect.</span></h1><p><b>Cubbie talks to every student. Our agent finds the right match.</b></p><p>Each student opts in by texting Cubbie. The matchmaking service checks availability, mood, interests and general campus area. Both students must approve before an introduction.</p><p>Agent API: <code>GET /health</code></p><p>This is a prototype. Never share your precise location publicly. Meet in a public place.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusCue Connect · Live demo</title>
+  <style>
+    :root{color-scheme:light;--ink:#202b27;--muted:#606b64;--paper:#f5f4ee;--line:#dcded5;--green:#246248;--pale:#e8f1e9;--gold:#f0bd51;--red:#a03333}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 16px;background:white;color:var(--ink);font-weight:650}button:hover:not(:disabled){border-color:var(--green);background:var(--pale)}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover:not(:disabled){background:#174b35}.quiet{background:transparent}button.danger{color:var(--red)}:focus-visible{outline:3px solid #b17d16;outline-offset:3px}a{color:var(--green)}
+    .wrap{max-width:1240px;margin:auto;padding:28px 36px 44px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{font-size:23px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--green);font-weight:500}.connection{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:650}.dot{width:9px;height:9px;border-radius:50%;background:#8a8e86}.connection[data-online="true"] .dot{background:#3b8e5c;box-shadow:0 0 0 4px #e0eadc}.connection[data-online="false"] .dot{background:var(--red)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.8px;font-weight:750;color:var(--green);margin:0 0 10px}.intro{padding:28px 0 22px;display:flex;align-items:end;justify-content:space-between;gap:20px}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.8px;line-height:1.15;margin:0 0 12px}p{margin:0}.sub{color:var(--muted);max-width:730px;font-size:15px}.demo-label{font-size:12px;border:1px solid var(--line);padding:5px 10px;border-radius:6px;white-space:nowrap;background:white}
+    .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px;padding:18px 22px;background:#eaece3;border:1px solid var(--line);border-radius:12px}.step{display:flex;gap:11px;align-items:center}.number{flex-shrink:0;background:white;color:var(--muted);border:1px solid var(--line);border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-size:12px;font-weight:750}.step strong{display:block;font-size:14px}.step small{color:var(--muted);font-size:12px}.step.active .number{background:var(--green);color:white;border-color:var(--green)}
+    .students{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 16px #26352405}.card-head{display:flex;align-items:center;gap:12px;padding:19px 22px;border-bottom:1px solid var(--line)}.avatar{display:grid;place-items:center;width:42px;height:42px;background:#f4e5c4;border-radius:12px;font-size:20px;font-weight:750}.card:nth-child(2) .avatar{background:#dee9ed}.card-head h2{font-size:18px;line-height:1.25;margin:0}.card-head small{color:var(--muted);font-size:12px}.badge{margin-left:auto;font-size:12px;font-weight:750;border-radius:30px;padding:5px 10px;background:#f0f1ec;white-space:nowrap}.badge[data-state="pending"]{background:#fff0cf;color:#795712}.badge[data-state="waiting"],.badge[data-state="searching"]{background:#e8edf5;color:#36557e}.badge[data-state="confirmed"]{background:var(--pale);color:var(--green)}.card-body{padding:20px 22px}.status-title{font-size:23px;letter-spacing:-.6px;line-height:1.25;margin:0 0 7px}.message{color:var(--muted);font-size:14px;min-height:42px}.facts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.fact{background:#f4f5f0;border-radius:6px;padding:5px 9px;font-size:13px}.privacy{padding:10px 12px;border-left:3px solid var(--gold);background:#fffbf0;color:#6f591e;font-size:13px;margin:14px 0}.meetup{padding:15px;border-radius:10px;background:var(--pale);margin:14px 0}.meetup strong,.meetup span{display:block}.meetup strong{font-size:17px}.meetup span,.meetup a{font-size:13px}.meetup p{font-size:12px;color:var(--muted);margin-top:8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.actions button{flex:1}.error{color:var(--red);font-size:13px;margin-top:10px}.error:empty{display:none}
+    details{margin-top:17px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}label{font-size:12px;font-weight:650}label input,label select{display:block;width:100%;border:1px solid var(--line);border-radius:7px;background:white;padding:8px 9px;margin-top:4px;color:var(--ink);min-width:0}input:disabled,select:disabled{background:#f5f5f1;color:var(--muted)}.consent{display:flex;align-items:start;gap:9px;background:#f6f7f2;padding:11px;border-radius:8px;font-size:13px;font-weight:400;margin-top:16px}.consent input{margin:4px 0 0;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}
+    .activity{margin-top:25px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}.activity-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.activity h2{font-size:16px;margin:0}.activity-head button{font-size:12px;padding:6px 10px}.activity ol{list-style:none;padding:0;margin:12px 0 0;max-height:250px;overflow:auto}.activity li{display:flex;gap:14px;border-top:1px solid #edf0e8;padding:9px 0;font-size:13px}.activity time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.activity .empty{color:var(--muted);font-size:13px;padding-top:12px}footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;margin-top:18px}[hidden]{display:none!important}
+    @media(min-width:1000px){.card-body{min-height:335px}}@media(max-width:700px){.wrap{padding:18px 16px}.intro{align-items:start;flex-direction:column;gap:8px}.students{grid-template-columns:1fr}.flow{padding:14px;gap:10px}.step{align-items:start;gap:7px}.step small{display:none}.step strong{font-size:12px}.number{width:23px;height:23px}.card-head,.card-body{padding:18px}.connection{font-size:12px}.brand{font-size:20px}footer{flex-direction:column}}
+    /* Chat layout: a separate transcript and reply bar for each demo student. */
+    .intro{padding:22px 0 18px}h1{font-size:clamp(28px,3.2vw,38px)}.flow{padding:12px 18px;margin-bottom:18px}.card{display:flex;flex-direction:column;min-width:0}.card-head{padding:14px 18px;flex-wrap:wrap;gap:10px}.avatar{flex-shrink:0;width:38px;height:38px;border-radius:50%;font-size:17px}.person{min-width:0;flex:1}.card-head h2{font-size:17px}.card-head small{font-size:12px}.badge{font-size:11px;padding:5px 9px}.chat-log{height:380px;overflow-y:auto;overscroll-behavior:contain;padding:18px;display:flex;flex-direction:column;gap:15px;background:#fafbf7;scrollbar-width:thin}.chat-date{font-size:11px;text-align:center;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}.chat-message{display:flex;flex-direction:column;align-items:flex-start;max-width:88%;align-self:flex-start;gap:4px}.chat-message.outgoing{align-self:flex-end;align-items:flex-end}.sender{font-size:10px;font-weight:700;color:var(--muted);padding:0 4px}.bubble{font-size:14px;line-height:1.55;padding:11px 14px;border-radius:15px 15px 15px 4px;background:white;border:1px solid #e0e5da;white-space:pre-line;overflow-wrap:anywhere}.outgoing .bubble{background:var(--green);color:white;border-color:var(--green);border-radius:15px 15px 4px 15px}.bubble.success{background:#e8f2e6;border-color:#c7ddc0}.bubble.error-bubble{color:var(--red);background:#fff1ee}.bubble a{display:block;margin-top:8px;font-weight:650}.chat-controls{padding:12px 16px 16px;border-top:1px solid var(--line);background:white;margin-top:auto}.chat-controls .actions{margin-top:0;gap:8px}.chat-controls .actions:has(button:not([hidden])){margin-bottom:10px}.chat-controls .actions button{font-size:13px;padding:8px 10px}.chat-controls .tools{margin-bottom:0!important;justify-content:space-between}.chat-controls .tools button{flex:0 1 auto;font-size:11px;padding:5px 8px;font-weight:500;border-color:transparent}.reply-form{display:flex;gap:8px;align-items:center}.reply-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:24px;padding:10px 14px;font-size:13px;background:#f8f9f5;color:var(--ink)}.reply-form button{border-radius:50%;width:38px;height:38px;padding:0;flex-shrink:0;font-size:20px}.chat-hint{font-size:10px;color:var(--muted);margin:7px 3px 0}.profile-settings{margin:0;padding:0 18px 11px;border-top:0;background:white}.profile-settings summary{font-size:11px}.profile-settings .fields{margin:10px 0 0}.activity{margin-top:18px}.profile-line{padding:8px 18px;background:#f0f3eb;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);overflow-wrap:anywhere}.activity ol{max-height:150px}footer{margin-top:12px}.sub{max-width:640px}
+    @media(max-width:700px){.chat-log{height:350px}.intro{gap:12px}.card-head{padding:14px}.demo-label{font-size:11px;white-space:normal}.connection{max-width:170px}.brand{font-size:19px}.students{gap:18px}.bubble{font-size:14px}.flow{padding:12px}.step strong{font-size:11px}.badge{margin-left:0}.chat-message{max-width:94%}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand">campuscue<span> connect.</span></div>
+    <div id="connection" class="connection" role="status"><span class="dot"></span><span id="connection-text">Checking backend…</span></div>
+  </header>
+  <section class="intro">
+    <div><p class="eyebrow">Track 2 / Live matching demo</p><h1>Two chats. One coffee break.</h1><p class="sub">Each student has their own conversation. Opt in, review a match, then say yes separately. An introduction happens only when both agree.</p></div>
+    <span class="demo-label">Simulated chats · Real matching API</span>
+  </section>
+  <section class="flow" aria-label="Demo progress">
+    <div class="step" id="step-join"><span class="number">1</span><div><strong>Both opt in</strong><small>Share a minimal profile</small></div></div>
+    <div class="step" id="step-match"><span class="number">2</span><div><strong>Review a proposal</strong><small>Identities stay private</small></div></div>
+    <div class="step" id="step-confirm"><span class="number">3</span><div><strong>Both approve</strong><small>Reveal a public meetup</small></div></div>
+  </section>
+  <section class="students" id="students" aria-label="Two simulated student chat windows"></section>
+  <section class="activity" aria-label="Recent actions">
+    <div class="activity-head"><h2>Live demo timeline</h2><button id="reset" class="quiet">End both sessions &amp; reset</button></div>
+    <p class="empty" id="empty-log">Start with Alex, then Blair. Each action will appear here.</p>
+    <ol id="events" aria-live="polite" aria-relevant="additions"></ol>
+    <p id="reset-error" class="error" role="alert"></p>
+  </section>
+  <footer><p>Demo replies · Isolated student pair · Status refreshes every 2 seconds.</p><p>Cubbie account integration pending. These conversations simulate the student experience.</p></footer>
+</main>
+<script>
+'use strict';
+const profiles = [
+  {id:'a', name:'Alex', minutes:45, vibe:'social', activity:'coffee', interests:'music,books', area:'Palm Walk'},
+  {id:'b', name:'Blair', minutes:35, vibe:'chill', activity:'coffee', interests:'music,art', area:'Palm Walk'}
+];
+const labels = {idle:'Not joined',restoring:'Restoring chat',searching:'Searching',pending:'Your approval needed',waiting:'Waiting for approval',confirmed:'Match confirmed',declined:'Declined',stopped:'Stopped'};
+const clients = new Map();
+let resetting = false;
+let backendReady = false;
+const demoRoom = (()=>{
+  let saved;try{saved=sessionStorage.getItem('campuscue-demo-room');}catch{}
+  if(/^[a-f0-9]{32}$/.test(saved||''))return saved;
+  const room=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  try{sessionStorage.setItem('campuscue-demo-room',room);}catch{}
+  return room;
+})();
+const tokenKey=id=>'campuscue-demo-'+demoRoom+'-'+id;
+function el(tag, text, cls) { const node=document.createElement(tag); if(text!==undefined)node.textContent=text; if(cls)node.className=cls; return node; }
+function savedToken(id) { try{return sessionStorage.getItem(tokenKey(id))||'';}catch{return '';} }
+function saveToken(c, token) { c.token=token; try{if(token)sessionStorage.setItem(tokenKey(c.profile.id),token);else sessionStorage.removeItem(tokenKey(c.profile.id));}catch{/* Session still works until this page is closed. */} }
+function chat(c, text, outgoing=false, options={}) {
+  const row=el('div',undefined,'chat-message'+(outgoing?' outgoing':''));
+  row.append(el('span',outgoing?c.profile.name:'CampusCue · Demo assistant','sender'));
+  const bubble=el('div',text,'bubble'+(options.success?' success':'')+(options.error?' error-bubble':''));
+  if(options.map){try{const url=new URL(options.map);if(url.protocol==='https:'){const link=el('a','View campus map ↗');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';bubble.append(link);}}catch{}}
+  row.append(bubble);c.chat.append(row);c.chat.scrollTop=c.chat.scrollHeight;
+  while(c.chat.querySelectorAll('.chat-message').length>60)c.chat.querySelector('.chat-message').remove();
+}
+function greet(c) {
+  const p=Object.fromEntries(new FormData(c.form));
+  chat(c,`Hey ${p.name}! Up for ${p.activity} near ${p.area}? You have ${p.minutes} minutes free.\n\nWant me to look for another student who also opted in? I’d share your general area, free time, and interests (${p.interests.split(',').join(', ')}).`);
+}
+function replyToState(c,state) {
+  const info=state.proposal;
+  if(state.state==='pending')chat(c,`Someone nearby is up for ${info.activity} too. You both like ${info.sharedInterests.join(', ')} and have ${info.overlapMinutes} minutes of overlapping time.\n\nWant an introduction? Their name and meetup stay private until you both say yes.`);
+  else if(state.state==='waiting')chat(c,'Your yes is saved! I’m waiting for the other student to approve. Their name and the meetup stay private until then.');
+  else if(state.state==='confirmed'){
+    const m=state.match;
+    chat(c,`You both said yes! Meet ${m.name}. You both like ${m.sharedInterests.join(', ')} and are up for ${m.activity}.\n\nSuggested public meetup: ${m.location.name}${m.location.address?'\n'+m.location.address:''}\n\n${m.location.note}`,false,{success:true,map:m.location.map});
+  }else if(state.state==='searching')chat(c,'You’re opted in. I’m looking for someone with shared interests, overlapping free time, and a compatible general area.');
+  else if(state.state==='declined')chat(c,'No problem. No introduction was made, and your reason wasn’t shared. You can stop your search whenever you like.');
+  else if(state.state==='stopped')chat(c,'Your search is stopped and your session has been deleted. Want to try again?');
+  else if(state.message)chat(c,state.message);
+}
+function log(message) {
+  document.getElementById('empty-log').hidden=true;
+  const row=el('li'); const time=el('time',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+  time.dateTime=new Date().toISOString();row.append(time,el('span',message));
+  const events=document.getElementById('events');events.prepend(row);while(events.children.length>30)events.lastChild.remove();
+}
+async function api(route, token, payload) {
+  const headers={'Accept':'application/json'};if(token)headers.Authorization='Bearer '+token;
+  if(payload!==undefined)headers['Content-Type']='application/json';
+  let response;
+  try { response=await fetch(route,{method:payload===undefined?'GET':'POST',headers,body:payload===undefined?undefined:JSON.stringify(payload),signal:AbortSignal.timeout(7000)}); }
+  catch { throw new Error('Cannot reach the backend. Keep npm start running, then try again.'); }
+  const data=await response.json();
+  if(!response.ok){const error=new Error(data.error||'Request failed.');error.status=response.status;throw error;}
+  return data;
+}
+function updateProgress(){
+  const all=[...clients.values()];
+  document.getElementById('step-join').classList.toggle('active',all.length===2&&all.every(c=>c.token));
+  document.getElementById('step-match').classList.toggle('active',all.length===2&&all.every(c=>['pending','waiting','confirmed'].includes(c.state?.state)));
+  document.getElementById('step-confirm').classList.toggle('active',all.length===2&&all.every(c=>c.state?.state==='confirmed'));
+  document.getElementById('reset').disabled=resetting||all.some(c=>c.busy)||!all.some(c=>c.token);
+}
+function render(c){
+  const state=c.state||{state:'idle'}, kind=state.state, active=Boolean(c.token);
+  c.badge.textContent=labels[kind]||kind;c.badge.dataset.state=kind;
+  const value=key=>c.form.elements.namedItem(key).value;
+  c.profileLine.textContent=[active?state.mood:value('vibe'),active?state.activity:value('activity'),active?state.area:value('area'),(active&&state.minutesLeft!==undefined?state.minutesLeft:value('minutes'))+' min free'].filter(Boolean).join(' · ');
+  c.join.hidden=active;c.join.disabled=c.busy||resetting||!backendReady;
+  c.approve.hidden=kind!=='pending';c.decline.hidden=!['pending','waiting'].includes(kind);
+  c.stop.hidden=!active;c.refresh.hidden=!active;
+  for(const button of [c.approve,c.decline,c.stop,c.refresh])button.disabled=c.busy||resetting;
+  for(const input of c.form.querySelectorAll('input,select'))input.disabled=active||c.busy||resetting;
+  c.reply.disabled=c.busy||resetting;c.send.disabled=c.busy||resetting;
+  c.reply.placeholder=c.busy?'Sending…':kind==='pending'?'Say yes or no…':'Type yes, no, status, or stop…';
+  updateProgress();
+}
+function acceptState(c,state,forceReply=false){
+  const previous=c.state?.state;c.state=state;
+  if(previous!==state.state){
+    const descriptions={searching:'is searching for an opted-in student.',pending:'has an anonymous proposal. Shared interests and time are visible; peer identity is hidden.',waiting:'approved. Waiting for the other student; peer identity remains hidden.',confirmed:'has a confirmed introduction. Both students approved.',declined:'declined. No introduction was made.',stopped:'ended the session.'};
+    if(descriptions[state.state])log(c.profile.name+' '+descriptions[state.state]);
+  }
+  if(previous!==state.state||forceReply)replyToState(c,state);
+  render(c);
+}
+async function poll(c,manual=false){
+  if(!c.token||c.busy||c.polling||resetting)return;
+  c.polling=true;const token=c.token,version=c.version;
+  if(manual)chat(c,'Any matches?',true);
+  try{
+    const data=await api('/api/status',token);
+    if(c.token!==token||c.version!==version||c.busy||resetting)return;
+    c.error.textContent='';acceptState(c,data,manual);
+  }
+  catch(error){
+    if(c.token!==token||c.version!==version||c.busy||resetting)return;
+    if(error.status===401){saveToken(c,'');c.state={state:'idle',message:'Your session expired or the backend restarted. Say yes to start a fresh search.'};chat(c,c.state.message);log(c.profile.name+' needs a fresh session.');}
+    else if(manual)chat(c,error.message,false,{error:true});
+    c.error.textContent=error.message;
+  }finally{c.polling=false;render(c);}
+}
+async function act(c,action,spoken){
+  if(c.busy||resetting)return;
+  let payload;
+  if(action==='join'){
+    if(!backendReady){c.error.textContent='Restart the backend to load the demo update, then try again.';return;}
+    if(!c.form.checkValidity()){c.details.open=true;c.form.reportValidity();return;}
+    payload=Object.fromEntries(new FormData(c.form));payload.minutes=Number(payload.minutes);payload.consent=true;payload.demoRoom=demoRoom;
+  }
+  c.busy=true;c.version++;c.error.textContent='';
+  if(payload){c.profile.name=payload.name;c.name.textContent=payload.name;c.avatar.textContent=payload.name.slice(0,1).toUpperCase();}
+  const words={join:payload?`Yes, find someone for ${payload.activity}. I’m ${payload.vibe}, free for ${payload.minutes} minutes near ${payload.area}, and interested in ${payload.interests.split(',').join(', ')}. You can share that for matching.`:'Yes, find someone.',approve:'Yes, introduce me!',decline:'No thanks, I’ll pass on this introduction.',stop:'Stop my search.'};
+  chat(c,spoken||words[action],true);render(c);
+  try{
+    let result;
+    if(action==='join'){
+      result=await api('/api/join','',payload);
+      saveToken(c,result.token);delete result.token;
+      c.profile.name=payload.name;c.name.textContent=payload.name;c.avatar.textContent=payload.name.slice(0,1).toUpperCase();c.details.open=false;
+      log(payload.name+' explicitly opted in: '+payload.minutes+' minutes, '+payload.activity+', '+payload.area+'.');
+    }else if(action==='stop'){
+      result=await api('/api/stop',c.token,{});saveToken(c,'');
+    }else result=await api('/api/approve',c.token,{approve:action==='approve'});
+    acceptState(c,result);
+  }catch(error){
+    c.error.textContent=error.message;
+    chat(c,error.message,false,{error:true});
+    if(error.status===401){saveToken(c,'');c.state={state:'idle',message:'Your session ended. Say yes to start a fresh search.'};chat(c,c.state.message);}
+  }finally{c.busy=false;render(c);}
+  await Promise.all([...clients.values()].map(client=>poll(client)));
+}
+async function sendReply(c){
+  const text=c.reply.value.trim();if(!text||c.busy||resetting)return;
+  c.reply.value='';
+  const command=text.toLowerCase().replace(/[.!?,]/g,'').replace(/^\//,'').trim();
+  if(['yes','yes please','join','search','find someone','yes introduce me'].includes(command)){
+    if(!c.token)return act(c,'join',text);
+    if(c.state?.state==='pending')return act(c,'approve',text);
+    chat(c,text,true);replyToState(c,c.state);return;
+  }
+  if(['no','no thanks','decline'].includes(command)){
+    if(['pending','waiting'].includes(c.state?.state))return act(c,'decline',text);
+    if(c.token)return act(c,'stop',text);
+    chat(c,text,true);chat(c,'All good. I won’t start a search or share your profile. Say yes if you change your mind.');return;
+  }
+  if(['stop','cancel'].includes(command)){
+    if(c.token)return act(c,'stop',text);
+    chat(c,text,true);chat(c,'You don’t have an active search. Nothing is being shared.');return;
+  }
+  if(['status','any matches','refresh'].includes(command)){
+    if(c.token)return poll(c,true);
+    chat(c,text,true);chat(c,'You haven’t opted in yet. Say yes or tap “Yes, find someone” to begin.');return;
+  }
+  chat(c,text,true);chat(c,'For this demo, use the quick replies or type yes, no, status, or stop. To change your interests, time, or area, open “Demo profile” before joining.');
+}
+function createClient(profile,index){
+  const card=el('article',undefined,'card');
+  // This template contains only fixed demo markup. API responses use textContent above.
+  card.innerHTML=`<div class="card-head"><div class="avatar"></div><div class="person"><h2></h2><small>Student ${index+1} · Chat with CampusCue</small></div><span class="badge" role="status"></span></div><div class="profile-line"></div><div class="chat-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div><details class="profile-settings"><summary>Demo profile</summary><form class="profile-form"><div class="fields"><label>Display name<input name="name" required maxlength="30"></label><label>Free time (minutes)<input name="minutes" type="number" min="15" max="120" required></label><label>Mood<select name="vibe"><option>social</option><option>chill</option><option>productive</option><option>low-key</option><option>adventurous</option></select></label><label>Activity<select name="activity"><option>coffee</option><option>study</option><option>walk</option><option>chat</option><option>event</option></select></label><label>Interests, comma-separated<input name="interests" required></label><label>General campus area<input name="area" required maxlength="60"></label></div></form></details><div class="chat-controls"><div class="actions"><button class="primary join">Yes, find someone</button><button class="primary approve" hidden>Yes, introduce me</button><button class="decline" hidden>No thanks</button></div><form class="reply-form"><input class="reply-input" aria-label="Message to demo assistant" autocomplete="off" maxlength="500" placeholder="Type yes, no, status, or stop…"><button class="primary send" type="submit" aria-label="Send message">↑</button></form><p class="chat-hint">Quick replies or type: yes · no · status · stop</p><div class="actions tools"><button class="quiet refresh" hidden>Check for matches</button><button class="quiet danger stop" hidden>Stop search</button></div><p class="error" role="alert"></p></div>`;
+  const q=s=>card.querySelector(s);
+  const c={profile,token:savedToken(profile.id),state:null,busy:false,polling:false,version:0,card,name:q('h2'),avatar:q('.avatar'),badge:q('.badge'),profileLine:q('.profile-line'),chat:q('.chat-log'),form:q('.profile-form'),details:q('details'),reply:q('.reply-input'),send:q('.send'),join:q('.join'),approve:q('.approve'),decline:q('.decline'),stop:q('.stop'),refresh:q('.refresh'),error:q('.error')};
+  c.chat.setAttribute('aria-label',profile.name+' demo conversation');c.reply.setAttribute('aria-label','Message in '+profile.name+' demo conversation');
+  c.name.textContent=profile.name;c.avatar.textContent=profile.name[0];
+  for(const [key,value]of Object.entries(profile)){const input=c.form.elements.namedItem(key);if(input)input.value=value;}
+  c.form.addEventListener('input',()=>render(c));
+  c.form.addEventListener('submit',event=>{event.preventDefault();act(c,'join');});
+  q('.reply-form').addEventListener('submit',event=>{event.preventDefault();sendReply(c);});
+  for(const action of ['join','approve','decline','stop'])c[action].addEventListener('click',()=>act(c,action));
+  c.refresh.addEventListener('click',()=>poll(c,true));
+  clients.set(profile.id,c);document.getElementById('students').append(card);
+  c.chat.append(el('div','Today · Demo conversation','chat-date'));
+  if(c.token){c.state={state:'restoring'};chat(c,'Welcome back! I’m checking your existing matching session.');}
+  else greet(c);
+  render(c);return c;
+}
+document.getElementById('reset').addEventListener('click',async()=>{
+  if(resetting||[...clients.values()].some(c=>c.busy))return;
+  resetting=true;document.getElementById('reset-error').textContent='';for(const c of clients.values())render(c);
+  let failed=false;
+  for(const c of clients.values()){
+    c.version++;
+    if(c.token){try{await api('/api/stop',c.token,{});}catch(error){if(error.status!==401){c.error.textContent=error.message;failed=true;continue;}}}
+    saveToken(c,'');c.state=null;c.error.textContent='';c.reply.value='';
+  }
+  resetting=false;for(const c of clients.values()){render(c);if(!c.token){c.chat.replaceChildren(el('div','Today · Demo conversation','chat-date'));greet(c);}}
+  if(failed){document.getElementById('reset-error').textContent='Some sessions could not be stopped. Restore the backend connection and try again.';return;}
+  document.getElementById('events').replaceChildren();document.getElementById('empty-log').hidden=false;
+});
+async function health(){
+  const connection=document.getElementById('connection'),text=document.getElementById('connection-text');
+  try{
+    const data=await api('/health');if(!data.ok)throw new Error();
+    backendReady=data.demoRooms===true;
+    connection.dataset.online=String(backendReady);
+    text.textContent=backendReady?'Matching API connected · Demo pair isolated':'Restart backend to load demo update';
+  }
+  catch{backendReady=false;connection.dataset.online='false';text.textContent='Backend offline · run npm start';}
+  for(const c of clients.values())render(c);
+}
+profiles.forEach(createClient);
+health();Promise.all([...clients.values()].map(client=>poll(client)));
+setInterval(()=>{if(!document.hidden)for(const c of clients.values())poll(c);},2000);
+setInterval(()=>{if(!document.hidden)health();},5000);
+</script>
+</body>
+</html>
