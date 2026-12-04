@@ -4,6 +4,8 @@ CampusCue Connect helps two ASU students with a shared interest and overlapping 
 
 ## Run the Track 2 demo
 
+Open the [GitHub Pages demo](https://vharshb.github.io/CampusCue/) to try both simulated chats. Matching runs in the browser and refreshing starts a new demo.
+
 From the repository root, with Node.js 22 or later:
 
 ```sh

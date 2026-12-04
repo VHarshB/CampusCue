@@ -50,6 +50,8 @@ const profiles = [
 ];
 const labels = {idle:'Not joined',restoring:'Restoring chat',searching:'Searching',pending:'Your approval needed',waiting:'Waiting for approval',confirmed:'Match confirmed',declined:'Declined',stopped:'Stopped'};
 const clients = new Map();
+const browserMode = /\/track2\/public(?:\/|\/index\.html)$/.test(location.pathname);
+const browserDemo = browserMode ? import('./browser-demo.js') : null;
 let resetting = false;
 let backendReady = false;
 const demoRoom = (()=>{
@@ -61,8 +63,8 @@ const demoRoom = (()=>{
 })();
 const tokenKey=id=>'campuscue-demo-'+demoRoom+'-'+id;
 function el(tag, text, cls) { const node=document.createElement(tag); if(text!==undefined)node.textContent=text; if(cls)node.className=cls; return node; }
-function savedToken(id) { try{return sessionStorage.getItem(tokenKey(id))||'';}catch{return '';} }
-function saveToken(c, token) { c.token=token; try{if(token)sessionStorage.setItem(tokenKey(c.profile.id),token);else sessionStorage.removeItem(tokenKey(c.profile.id));}catch{/* Session still works until this page is closed. */} }
+function savedToken(id) { if(browserMode)return ''; try{return sessionStorage.getItem(tokenKey(id))||'';}catch{return '';} }
+function saveToken(c, token) { c.token=token; if(browserMode)return; try{if(token)sessionStorage.setItem(tokenKey(c.profile.id),token);else sessionStorage.removeItem(tokenKey(c.profile.id));}catch{/* Session still works until this page is closed. */} }
 function chat(c, text, outgoing=false, options={}) {
   const row=el('div',undefined,'chat-message'+(outgoing?' outgoing':''));
   row.append(el('span',outgoing?c.profile.name:'CampusCue · Demo assistant','sender'));
@@ -94,6 +96,7 @@ function log(message) {
   const events=document.getElementById('events');events.prepend(row);while(events.children.length>30)events.lastChild.remove();
 }
 async function api(route, token, payload) {
+  if(browserDemo)return (await browserDemo).request(route,token,payload);
   const headers={'Accept':'application/json'};if(token)headers.Authorization='Bearer '+token;
   if(payload!==undefined)headers['Content-Type']='application/json';
   let response;
@@ -242,11 +245,12 @@ async function health(){
     const data=await api('/health');if(!data.ok)throw new Error();
     backendReady=data.demoRooms===true;
     connection.dataset.online=String(backendReady);
-    text.textContent=backendReady?'Matching API connected · Demo pair isolated':'Restart backend to load demo update';
+    text.textContent=browserMode?'Browser demo ready':backendReady?'Matching API connected · Demo pair isolated':'Restart backend to load demo update';
   }
-  catch{backendReady=false;connection.dataset.online='false';text.textContent='Backend offline · run npm start';}
+  catch{backendReady=false;connection.dataset.online='false';text.textContent=browserMode?'Browser demo could not load':'Backend offline · run npm start';}
   for(const c of clients.values())render(c);
 }
+if(browserMode)document.querySelector('.demo-label').textContent='Simulated chats · Runs in this tab';
 profiles.forEach(createClient);
 health();Promise.all([...clients.values()].map(client=>poll(client)));
 setInterval(()=>{if(!document.hidden)for(const c of clients.values())poll(c);},2000);

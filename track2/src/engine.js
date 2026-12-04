@@ -3,7 +3,10 @@
  * Hackathon prototype: temporary in-memory sessions, never for public production.
  */
 'use strict';
-const crypto = require('node:crypto');
+function randomHex(size) {
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(size));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
 const MAX_RADIUS_METERS = 1200;
 const MIN_OVERLAP_MINUTES = 15;
 const VIBES = new Set(['social', 'chill', 'adventurous', 'productive', 'low-key']);
@@ -36,7 +39,7 @@ class MatchmakingAgent {
     if(typeof demoRoom!=='string'||(input.demoRoom!==undefined&&!/^[a-f0-9]{32}$/.test(demoRoom)))throw err('Invalid demo room. Refresh the demo page.');
     // GPS is optional and separate: normal registration never accepts coordinates.
     if(input.coords || input.gpsConsent)throw err('Location needs separate one-time browser consent.');
-    const n=this.now(),token=crypto.randomBytes(24).toString('hex');
+    const n=this.now(),token=randomHex(24);
     const alternatives=list(input.alternatives).filter(v=>ACTIVITIES.has(v));
     this.sessions.set(token,{token,name,vibe,activities:[...new Set([activity,...alternatives])],activity,area,interests,demoRoom,coords:null,gpsConsent:false,since:n,expires:n+minutes*60000});
     this.findMatches();return {token,...this.status(token)};
@@ -57,7 +60,7 @@ class MatchmakingAgent {
   findMatches(){
     this.cleanup();const n=this.now();const users=[...this.sessions.values()].filter(x=>this.available(x));
     while(true){let best=null;for(let i=0;i<users.length;i++)for(let j=i+1;j<users.length;j++){if(!this.available(users[i])||!this.available(users[j]))continue;const s=this.score(users[i],users[j],n);if(s&&(!best||s.score>best.score))best=s;}
-      if(!best)break;const id=crypto.randomBytes(12).toString('hex');
+      if(!best)break;const id=randomHex(12);
       this.proposals.set(id,{...best,id,state:'pending',approved:new Set(),expires:Math.min(n+10*60000,this.get(best.a).expires,this.get(best.b).expires)});
     }
   }
@@ -74,4 +77,8 @@ class MatchmakingAgent {
   }
   stop(token){this.cleanup();this.get(token);this.sessions.delete(token);for(const [id,p]of this.proposals)if(p.a===token||p.b===token)this.proposals.delete(id);this.cleanup();return {state:'stopped',message:'Matchmaking stopped. Session and shared GPS deleted.'};}
 }
-module.exports={MatchmakingAgent,MeetupEngine:MatchmakingAgent,distanceMeters,MAX_RADIUS_METERS};
+if (typeof module === 'undefined') {
+  globalThis.MatchmakingAgent = MatchmakingAgent;
+} else {
+  module.exports={MatchmakingAgent,MeetupEngine:MatchmakingAgent,distanceMeters,MAX_RADIUS_METERS};
+}
